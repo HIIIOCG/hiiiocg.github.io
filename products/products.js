@@ -134,5 +134,20 @@
     if (!t.closest) return
     var langBtn = t.closest('[data-set-lang]')
     if (langBtn) setLang(langBtn.getAttribute('data-set-lang'))
+    // Copy button: [data-copy] names the element whose visible text is copied
+    var copyBtn = t.closest('[data-copy]')
+    if (copyBtn) {
+      var src = document.getElementById(copyBtn.getAttribute('data-copy'))
+      if (!src || !navigator.clipboard) return
+      var text = src.innerText.trim()
+      navigator.clipboard.writeText(text).then(function () {
+        var zh = document.documentElement.getAttribute('data-lang') === 'zh'
+        // Only the button's text changes, so an icon inside it stays
+        var label = copyBtn.querySelector('.chat__send-text') || copyBtn
+        var old = label.innerHTML
+        label.textContent = zh ? '已複製' : 'Copied'
+        setTimeout(function () { label.innerHTML = old }, 1500)
+      })
+    }
   })
 })()

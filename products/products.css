@@ -248,6 +248,50 @@ html[data-lang="zh"] .lang [data-set-lang="zh"] { background: var(--black); colo
 }
 .label::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--main); }
 
+/* ---------- Chat box (Yugodo Live): a chat app's message box with the sentence typed in ---------- */
+.media--chat { background: var(--light); padding: 40px 36px; display: flex; flex-direction: column; justify-content: center; gap: 20px; min-height: 360px; }
+.chat__hello { text-align: center; font-size: 26px; font-weight: 700; color: var(--text); }
+.chat__box { background: #fff; border-radius: 24px; padding: 18px 18px 12px 22px; box-shadow: 0 6px 24px rgba(0, 0, 0, .07); }
+.chat__text { font-size: 18px; line-height: 1.55; color: var(--text); overflow-wrap: anywhere; user-select: all; }
+.chat__bar { display: flex; align-items: center; gap: 12px; margin-top: 18px; }
+.chat__plus {
+  width: 32px; height: 32px; flex: none;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px var(--light);
+  color: var(--text-second);
+  font-size: 20px;
+  line-height: 1;
+}
+.chat__hint { flex: 1; font-size: 14px; color: var(--text-second); }
+.chat__send {
+  margin-left: auto;
+  flex: none;
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 36px; padding: 0 14px 0 16px;
+  border: 0; border-radius: 999px;
+  background: var(--black); color: #fff;
+  font: inherit; font-size: 15px; font-weight: 700;
+  cursor: pointer;
+  transition: background .15s;
+}
+.chat__send:hover { background: var(--main); }
+
+.section-title { margin: 56px 0 0; font-size: 32px; }
+
+/* ---------- Features (a row of short cards under the panel) ---------- */
+.features { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin: 16px 0 0; padding: 0; list-style: none; }
+.features li { background: #fff; border-radius: var(--radius); padding: 22px 24px; }
+.features strong { display: block; font-size: 19px; }
+.features strong::before { content: ""; display: block; width: 8px; height: 8px; border-radius: 50%; background: var(--main); margin-bottom: 12px; }
+.features li > span { display: block; margin-top: 6px; font-size: 15px; color: var(--text-dark); }
+
+/* ---------- Use cases: one row each, description left, picture right ---------- */
+.case { background: #fff; border-radius: var(--radius); padding: 40px; margin-top: 16px; display: grid; grid-template-columns: 2fr 3fr; gap: 40px; align-items: center; }
+.case h3 { margin: 0; font-size: 28px; }
+.case p { margin-top: 10px; color: var(--text-dark); }
+.case .media--empty { aspect-ratio: 16 / 10; }
+
 /* ---------- Gallery (three short captions) ---------- */
 .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 16px; }
 .gallery .media { background: #fff; }
@@ -292,6 +336,8 @@ html[data-lang="zh"] .lang [data-set-lang="zh"] { background: var(--black); colo
   .panel { grid-template-columns: 1fr; gap: 36px; padding: 40px; }
   .panel h1 { font-size: 48px; }
   .top__item--page { display: none; }
+  .features { grid-template-columns: repeat(3, 1fr); }
+  .case { grid-template-columns: 1fr; gap: 24px; }
 }
 
 @media (max-width: 600px) {
@@ -306,6 +352,14 @@ html[data-lang="zh"] .lang [data-set-lang="zh"] { background: var(--black); colo
   .panel h1, .panel--title h1 { font-size: 38px; }
   .tagline { font-size: 18px; }
   .cards, .gallery, .gallery--wide, .gallery--one, .pager { grid-template-columns: 1fr; }
+  .features { grid-template-columns: 1fr 1fr; }
+  .case { padding: 24px 20px; }
+  .case h3 { font-size: 22px; }
+  .media--chat { padding: 28px 16px; min-height: 0; }
+  .chat__hello { font-size: 20px; }
+  .chat__text { font-size: 16px; }
+  .chat__hint { display: none; }
+  .section-title { margin-top: 40px; font-size: 26px; }
   .pager .next { text-align: left; }
   .card h2 { font-size: 24px; }
 }

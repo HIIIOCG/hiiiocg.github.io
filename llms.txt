@@ -23,7 +23,7 @@
 - [3D Avatar](https://hiiiodigital.com/products/3d-avatar/): custom 3D character production 客製 3D 角色製作
 - [Yugo BlenderTool](https://hiiiodigital.com/products/yugo/): free, open-source Blender add-on for VTubing 免費開源 Blender VTuber 外掛
 - [VMCFacial](https://hiiiodigital.com/products/vmcfacial/): iPhone ARKit face tracking for VMC avatars iPhone 臉部追蹤
-- [Yugodo Live](https://hiiiodigital.com/products/yugodo-live/): coming soon 即將推出
+- [Yugodo Live](https://hiiiodigital.com/products/yugodo-live/): 3D VTuber avatar for livestreaming, installed and set up by your AI (ChatGPT / Claude) from one sentence; iPhone or webcam face tracking, VRM, Windows. 跟 AI 說一句話就能設定好的 3D 直播角色
 
 ## Optional
 
