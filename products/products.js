@@ -129,25 +129,40 @@
     document.querySelectorAll('[data-reel]').forEach(reel)
   })
 
+  function copyText(id) {
+    var src = document.getElementById(id)
+    if (!src || !navigator.clipboard) return Promise.reject(new Error('no clipboard'))
+    return navigator.clipboard.writeText(src.innerText.trim())
+  }
+
   document.addEventListener('click', function (e) {
     var t = e.target
     if (!t.closest) return
     var langBtn = t.closest('[data-set-lang]')
     if (langBtn) setLang(langBtn.getAttribute('data-set-lang'))
-    // Copy button: [data-copy] names the element whose visible text is copied
+    // Copy button: [data-copy] names the element whose visible text is copied.
+    // The icon turns into a tick for a moment.
     var copyBtn = t.closest('[data-copy]')
     if (copyBtn) {
-      var src = document.getElementById(copyBtn.getAttribute('data-copy'))
-      if (!src || !navigator.clipboard) return
-      var text = src.innerText.trim()
-      navigator.clipboard.writeText(text).then(function () {
-        var zh = document.documentElement.getAttribute('data-lang') === 'zh'
-        // Only the button's text changes, so an icon inside it stays
-        var label = copyBtn.querySelector('.chat__send-text') || copyBtn
-        var old = label.innerHTML
-        label.textContent = zh ? '已複製' : 'Copied'
-        setTimeout(function () { label.innerHTML = old }, 1500)
-      })
+      copyText(copyBtn.getAttribute('data-copy')).then(function () {
+        copyBtn.classList.add('is-done')
+        setTimeout(function () { copyBtn.classList.remove('is-done') }, 1500)
+      }, function () { /* no clipboard: the text can still be selected */ })
+    }
+
+    // Open-in-app buttons: copy the sentence, then open the app with it typed in
+    var openBtn = t.closest('[data-open]')
+    if (openBtn) {
+      var id = openBtn.getAttribute('data-src')
+      var src = document.getElementById(id)
+      if (!src) return
+      var q = encodeURIComponent(src.innerText.trim())
+      copyText(id).catch(function () { /* the link carries the text anyway */ })
+      var app = openBtn.getAttribute('data-open')
+      // Claude desktop app's own link (Claude Code); the sentence is filled in, not sent
+      if (app === 'claude-code') location.href = 'claude://code/new?q=' + q
+      // OpenAI's Codex desktop app, same idea: filled in, not sent
+      else if (app === 'codex') location.href = 'codex://new?prompt=' + q
     }
   })
 })()

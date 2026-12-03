@@ -49,22 +49,37 @@
         <h1>Yugodo Live<span class="dot">.</span></h1>
         <p class="tagline"><span class="en">One sentence to your AI. Your 3D avatar is ready to stream.</span><span class="zh">跟 AI 說一句話，你的 3D 角色就能開播。</span></p>
         <ul class="points"><li>VRM 0.x / 1.0</li><li>ChatGPT · Claude · Gemini</li></ul>
-        <div class="actions">
-          <a class="btn" href="https://github.com/HIIIOCG/Yugodo-Live" target="_blank" rel="noopener"><span class="en">Get started</span><span class="zh">開始使用</span></a>
-          <a class="btn btn--line" href="https://github.com/HIIIOCG/Yugodo-Live/releases/latest" target="_blank" rel="noopener"><span class="en">Download</span><span class="zh">下載</span></a>
-        </div>
+        <!-- Secondary link only: the way in is the sentence in the chat box -->
+        <p class="source"><span class="en">Source code:</span><span class="zh">原始碼：</span> <a href="https://github.com/HIIIOCG/Yugodo-Live" target="_blank" rel="noopener">GitHub</a></p>
       </div>
       <!-- Looks like a chat app's message box, with the sentence already typed in. The send button copies it. -->
+      <!-- Three steps: copy the sentence, paste it to your AI, installed and ready -->
       <div class="media media--chat">
-        <p class="chat__hello"><span class="en">What should we set up today?</span><span class="zh">今天想設定什麼？</span></p>
-        <div class="chat__box">
-          <p class="chat__text" id="yugodo-prompt"><span class="en">Use Yugodo to set up my 3D avatar livestream: https://github.com/HIIIOCG/Yugodo-Live</span><span class="zh">請用 Yugodo 幫我快速設定 3D 直播需要的畫面：https://github.com/HIIIOCG/Yugodo-Live</span></p>
-          <div class="chat__bar">
-            <span class="chat__plus" aria-hidden="true">+</span>
-            <span class="chat__hint"><span class="en">Copy and paste to your AI</span><span class="zh">複製後貼給你的 AI</span></span>
-            <button type="button" class="chat__send" data-copy="yugodo-prompt" aria-label="Copy"><span class="chat__send-text"><span class="en">Copy</span><span class="zh">複製</span></span><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          </div>
-        </div>
+        <ol class="flow">
+          <li>
+            <p class="flow__title"><span class="en">Copy this sentence</span><span class="zh">複製這句話</span></p>
+            <div class="chat__box">
+              <p class="chat__text" id="yugodo-prompt"><span class="en">Use Yugodo to set up my 3D avatar livestream: https://github.com/HIIIOCG/Yugodo-Live</span><span class="zh">請用 Yugodo 幫我快速設定 3D 直播需要的畫面：https://github.com/HIIIOCG/Yugodo-Live</span></p>
+              <div class="chat__bar">
+                <button type="button" class="chat__copy" data-copy="yugodo-prompt" aria-label="Copy" title="Copy"><svg class="i-copy" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 9V6.5A2.5 2.5 0 0 0 12.5 4h-6A2.5 2.5 0 0 0 4 6.5v6A2.5 2.5 0 0 0 6.5 15H9" fill="none" stroke="currentColor" stroke-width="2"/></svg><svg class="i-done" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              </div>
+            </div>
+          </li>
+          <li>
+            <p class="flow__title"><span class="en">Paste it to your AI</span><span class="zh">貼到你的 AI</span></p>
+            <!-- Each button copies the sentence too, so pasting still works if the app doesn't fill it in.
+                 Claude Code: claude://code/new?q= opens it in the Claude desktop app with the sentence typed in (not sent).
+                 Codex: codex://new?prompt= opens OpenAI's Codex desktop app the same way (ChatGPT's desktop app has no such link). -->
+            <div class="chat__open">
+              <button type="button" class="chat__app" data-open="claude-code" data-src="yugodo-prompt">Claude Code</button>
+              <button type="button" class="chat__app" data-open="codex" data-src="yugodo-prompt">Codex</button>
+            </div>
+            <p class="chat__note"><span class="en">Opens the Claude or Codex desktop app.</span><span class="zh">會開啟 Claude 或 Codex 桌面版 App。</span></p>
+          </li>
+          <li>
+            <p class="flow__title flow__title--last"><span class="en">Installed. Start using Yugodo</span><span class="zh">安裝完成，開始體驗 Yugodo</span></p>
+          </li>
+        </ol>
       </div>
     </section>
     <!-- From the feature table in the Yugodo-Live README, with VRM swapped for transparent mode -->

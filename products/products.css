@@ -248,34 +248,66 @@ html[data-lang="zh"] .lang [data-set-lang="zh"] { background: var(--black); colo
 }
 .label::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--main); }
 
+/* Small text link under the tags (Yugodo Live source code) */
+.source { margin-top: 28px; font-size: 16px; color: var(--text-second); }
+.source a { color: var(--text); text-decoration: underline; text-decoration-color: var(--main); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.source a:hover { color: var(--main); }
+
 /* ---------- Chat box (Yugodo Live): a chat app's message box with the sentence typed in ---------- */
-.media--chat { background: var(--light); padding: 40px 36px; display: flex; flex-direction: column; justify-content: center; gap: 20px; min-height: 360px; }
-.chat__hello { text-align: center; font-size: 26px; font-weight: 700; color: var(--text); }
-.chat__box { background: #fff; border-radius: 24px; padding: 18px 18px 12px 22px; box-shadow: 0 6px 24px rgba(0, 0, 0, .07); }
-.chat__text { font-size: 18px; line-height: 1.55; color: var(--text); overflow-wrap: anywhere; user-select: all; }
-.chat__bar { display: flex; align-items: center; gap: 12px; margin-top: 18px; }
-.chat__plus {
-  width: 32px; height: 32px; flex: none;
+.media--chat { background: var(--light); padding: 32px 32px 36px; }
+/* Numbered steps: a green number on the left, the step's title and content on the right */
+.flow { margin: 0; padding: 0; list-style: none; counter-reset: flow; display: flex; flex-direction: column; gap: 26px; }
+.flow > li { counter-increment: flow; position: relative; padding-left: 44px; }
+.flow > li::before {
+  content: counter(flow);
+  position: absolute; left: 0; top: -2px;
+  width: 30px; height: 30px;
   display: grid; place-items: center;
   border-radius: 50%;
-  box-shadow: inset 0 0 0 1.5px var(--light);
-  color: var(--text-second);
-  font-size: 20px;
-  line-height: 1;
+  background: var(--main); color: #fff;
+  font-size: 16px; font-weight: 700;
 }
-.chat__hint { flex: 1; font-size: 14px; color: var(--text-second); }
-.chat__send {
-  margin-left: auto;
+.flow__title { font-size: 19px; font-weight: 700; margin-bottom: 12px; }
+.flow__title--last { margin-bottom: 0; }
+/* A thin line joins the numbers, so the steps read as one path */
+.flow > li:not(:last-child)::after {
+  content: "";
+  position: absolute; left: 14px; top: 34px; bottom: -24px;
+  width: 2px; border-radius: 2px;
+  background: #d6d6d6;
+}
+/* The last step is the finish: a tick in place of its number */
+.flow > li:last-child::before {
+  content: "";
+  background: var(--black) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%231fe686' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 18px no-repeat;
+}
+.chat__box { background: #fff; border-radius: 24px; padding: 18px 18px 12px 22px; box-shadow: 0 6px 24px rgba(0, 0, 0, .07); }
+.chat__text { font-size: 18px; line-height: 1.55; color: var(--text); overflow-wrap: anywhere; user-select: all; }
+.chat__bar { display: flex; justify-content: flex-end; margin-top: 12px; }
+.chat__copy {
   flex: none;
-  display: inline-flex; align-items: center; gap: 6px;
-  height: 36px; padding: 0 14px 0 16px;
-  border: 0; border-radius: 999px;
+  width: 40px; height: 40px;
+  display: grid; place-items: center;
+  border: 0; border-radius: 50%;
   background: var(--black); color: #fff;
-  font: inherit; font-size: 15px; font-weight: 700;
   cursor: pointer;
   transition: background .15s;
 }
-.chat__send:hover { background: var(--main); }
+.chat__copy:hover, .chat__copy.is-done { background: var(--main); }
+.chat__copy .i-done, .chat__copy.is-done .i-copy { display: none; }
+.chat__copy.is-done .i-done { display: block; }
+.chat__open { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.chat__app {
+  font: inherit; font-size: 15px; font-weight: 700;
+  padding: 8px 18px;
+  border: 0; border-radius: 999px;
+  background: #fff; color: var(--text);
+  box-shadow: inset 0 0 0 2px #fff;
+  cursor: pointer;
+  transition: box-shadow .15s;
+}
+.chat__app:hover { box-shadow: inset 0 0 0 2px var(--main); }
+.chat__note { margin-top: 8px; font-size: 13px; color: var(--text-second); }
 
 .section-title { margin: 56px 0 0; font-size: 32px; }
 
@@ -355,11 +387,10 @@ html[data-lang="zh"] .lang [data-set-lang="zh"] { background: var(--black); colo
   .features { grid-template-columns: 1fr 1fr; }
   .case { padding: 24px 20px; }
   .case h3 { font-size: 22px; }
-  .media--chat { padding: 28px 16px; min-height: 0; }
-  .chat__hello { font-size: 20px; }
+  .media--chat { padding: 24px 16px 28px; }
+  .flow > li { padding-left: 40px; }
   .chat__text { font-size: 16px; }
-  .chat__hint { display: none; }
-  .section-title { margin-top: 40px; font-size: 26px; }
+    .section-title { margin-top: 40px; font-size: 26px; }
   .pager .next { text-align: left; }
   .card h2 { font-size: 24px; }
 }
