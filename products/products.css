@@ -268,7 +268,8 @@ html[data-lang="zh"] .lang [data-set-lang="zh"] { background: var(--black); colo
   font-size: 16px; font-weight: 700;
 }
 .flow__title { font-size: 19px; font-weight: 700; margin-bottom: 12px; }
-.flow__title--last { margin-bottom: 0; }
+.flow__title--last { margin-bottom: 4px; }
+.flow__sub { font-size: 16px; color: var(--text-dark); }
 /* A thin line joins the numbers, so the steps read as one path */
 .flow > li:not(:last-child)::after {
   content: "";
