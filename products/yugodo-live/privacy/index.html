@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yugodo Live Cloud Connector Privacy Notice — HIIIO Digital</title>
+  <meta name="description" content="What the Yugodo Live cloud connector processes, how long it keeps data, and how to disconnect it.">
+  <link rel="canonical" href="https://hiiiodigital.com/products/yugodo-live/privacy/">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/site-pages/style.css?v=074f1aa6">
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-header__logo" href="/" aria-label="HIIIO Digital home"><img src="/site-pages/hiiio.svg" alt="HIIIO Digital"></a>
+      <nav class="lang-switch" aria-label="Language">
+        <a href="#en" lang="en">English</a>
+        <a href="#zh" lang="zh-Hant">中文</a>
+      </nav>
+    </div>
+  </header>
+  <main class="page">
+    <section id="en" class="lang-block" lang="en">
+      <h1>Yugodo Live Cloud Connector Privacy Notice<span class="accent">.</span></h1>
+      <p class="meta">Last updated: December 5, 2026</p>
+      <p>This notice supplements the <a href="/privacy/">HIIIO Digital Privacy Policy</a> for the <a href="/products/yugodo-live/">Yugodo Live</a> cloud connector. It prevails for the connector if the two policies differ.</p>
+
+      <h2>How the connector works</h2>
+      <p>When you enable web chat, an agent on your computer opens an encrypted connection to the HIIIO relay. After you pair your AI assistant, the relay passes tool requests to Yugodo Live and returns the results. That can include window settings, character names, and screenshots of the 3D view. The relay processes these contents in memory to deliver them and keeps request logging disabled. Your AI provider receives the tool results and handles them under its own privacy policy, such as <a href="https://www.anthropic.com/legal/privacy">Anthropic’s Privacy Policy</a> for Claude.</p>
+
+      <h2>Data stored by the relay</h2>
+      <ul>
+        <li>A random device identifier and hashes of connection credentials route and authenticate requests. These records are kept until you revoke the device connection.</li>
+        <li>Hashed OAuth access and refresh tokens, with their client identifiers and expiry times, authorize the paired assistant. Access expires after one hour and refresh access after 90 days. Refresh tokens are replaced when used. Expired records are cleared when new tokens are issued for that device or when you revoke the connection.</li>
+        <li>Pairing codes expire after 10 minutes and OAuth authorization codes after five minutes. Both are single-use. Dynamic OAuth client registrations are kept to recognize returning clients. Published client metadata may be cached for 24 hours.</li>
+        <li>The relay uses per-IP counters to limit abuse. Counters reset hourly and their records are deleted after two hours of inactivity.</li>
+      </ul>
+
+      <h2>Service providers and your choices</h2>
+      <p>Cloudflare hosts the relay and processes connection information such as IP addresses to deliver and protect it. See the <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare Privacy Policy</a>. HIIIO does not sell connector data, use it for advertising, or use it to train AI models.</p>
+      <p>To remove the connector from your assistant, disconnect it in the assistant’s settings. To revoke the device connection and its associated tokens at the relay, run <code>web-chat.ps1 -Revoke</code> from your Yugodo Live installation. For questions or requests about your data, contact <a href="mailto:support@hiiiodigital.com">support@hiiiodigital.com</a>.</p>
+    </section>
+
+    <section id="zh" class="lang-block" lang="zh-Hant">
+      <h1>Yugodo Live 雲端連接器隱私權聲明<span class="accent">.</span></h1>
+      <p class="meta">最後更新：2026 年 12 月 5 日</p>
+      <p>本聲明補充<a href="/privacy/">合成香料動畫有限公司（HIIIO Digital）的隱私權政策</a>，適用於 <a href="/products/yugodo-live/">Yugodo Live</a> 的雲端連接器。兩者如有不一致，連接器以本聲明為準。</p>
+
+      <h2>連接器如何運作</h2>
+      <p>開啟網頁版連線後，你的電腦會透過代理程式與 HIIIO 中繼服務建立加密連線。配對 AI 助理後，中繼會將工具請求送往 Yugodo Live，再把結果傳回。結果可能包含視窗設定、角色名稱和 3D 畫面截圖。中繼只在記憶體中處理這些內容以進行轉送，並停用請求日誌。你使用的 AI 服務會收到工具結果，並依自己的隱私權政策處理。例如，Claude 適用 <a href="https://www.anthropic.com/legal/privacy">Anthropic 隱私權政策</a>。</p>
+
+      <h2>中繼保存的資料</h2>
+      <ul>
+        <li>隨機產生的裝置識別碼與連線憑證的雜湊值，用於轉送及驗證請求。資料會保存到你撤銷裝置連線為止。</li>
+        <li>OAuth 存取與更新權杖的雜湊值、用戶端識別碼和到期時間，用於驗證已配對的助理。存取權杖一小時後失效，更新權杖 90 天後失效。使用更新權杖時會換發新權杖。裝置取得新權杖或你撤銷連線時，會清除過期記錄。</li>
+        <li>配對代碼 10 分鐘後失效，OAuth 授權碼 5 分鐘後失效，兩者均只能使用一次。中繼會保留動態 OAuth 用戶端註冊資料，以識別再次使用的用戶端。公開的用戶端中繼資料可能快取 24 小時。</li>
+        <li>中繼用每個 IP 位址的計數器限制濫用。計數每小時重設，兩小時沒有活動後刪除記錄。</li>
+      </ul>
+
+      <h2>服務供應商與你的選擇</h2>
+      <p>中繼服務由 Cloudflare 託管。Cloudflare 會處理 IP 位址等連線資訊，以提供及保護服務，詳見 <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare 隱私權政策</a>。HIIIO 不出售連接器資料，也不將這些資料用於廣告或訓練 AI 模型。</p>
+      <p>你可以在 AI 助理的設定中移除連接器。若要從中繼撤銷裝置連線與對應權杖，請在 Yugodo Live 安裝資料夾執行 <code>web-chat.ps1 -Revoke</code>。如對資料處理有疑問或想行使資料權利，請聯絡 <a href="mailto:support@hiiiodigital.com">support@hiiiodigital.com</a>。</p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <span>© HIIIO Digital</span>
+      <nav aria-label="Legal">
+        <a href="/products/yugodo-live/">Yugodo Live</a>
+        <a href="/support/">Support</a>
+        <a href="/privacy/">Privacy</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
