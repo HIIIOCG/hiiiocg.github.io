@@ -156,9 +156,19 @@
       var id = openBtn.getAttribute('data-src')
       var src = document.getElementById(id)
       if (!src) return
+      var app = openBtn.getAttribute('data-open')
+      // Gemini CLI has no app link: copy a terminal command that starts it with the sentence
+      if (app === 'gemini-cli') {
+        var cmd = 'gemini -i "' + src.innerText.trim().replace(/["`$\\]/g, '') + '"'
+        if (!navigator.clipboard) return
+        navigator.clipboard.writeText(cmd).then(function () {
+          openBtn.classList.add('is-done')
+          setTimeout(function () { openBtn.classList.remove('is-done') }, 2000)
+        }, function () {})
+        return
+      }
       var q = encodeURIComponent(src.innerText.trim())
       copyText(id).catch(function () { /* the link carries the text anyway */ })
-      var app = openBtn.getAttribute('data-open')
       // Claude desktop app's own link (Claude Code); the sentence is filled in, not sent
       if (app === 'claude-code') location.href = 'claude://code/new?q=' + q
       // OpenAI's Codex desktop app, same idea: filled in, not sent
