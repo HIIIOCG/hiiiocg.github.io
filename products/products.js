@@ -157,13 +157,20 @@
       var src = document.getElementById(id)
       if (!src) return
       var app = openBtn.getAttribute('data-open')
-      // Gemini CLI has no app link: copy a terminal command that starts it with the sentence
-      if (app === 'gemini-cli') {
-        var cmd = 'gemini -i "' + src.innerText.trim().replace(/["`$\\]/g, '') + '"'
-        if (!navigator.clipboard) return
-        navigator.clipboard.writeText(cmd).then(function () {
+      // The Gemini desktop app has no app link: copy the sentence and show its own shortcut
+      if (app === 'gemini') {
+        copyText(id).then(function () {
           openBtn.classList.add('is-done')
           setTimeout(function () { openBtn.classList.remove('is-done') }, 2000)
+          var hint = document.getElementById('gemini-hint')
+          if (!hint) return
+          var mac = /Mac/.test(navigator.platform || navigator.userAgent)
+          hint.querySelectorAll('kbd[data-key]').forEach(function (k) {
+            var zh = !!k.closest('.zh')
+            if (k.getAttribute('data-key') === 'open') k.textContent = (mac ? 'Option' : 'Alt') + (zh ? ' + 空白鍵' : ' + Space')
+            else k.textContent = mac ? '⌘ + V' : 'Ctrl + V'
+          })
+          hint.hidden = false
         }, function () {})
         return
       }

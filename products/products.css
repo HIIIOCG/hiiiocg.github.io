@@ -310,6 +310,8 @@ html[data-lang="zh"] .lang [data-set-lang="zh"] { background: var(--black); colo
 .chat__app:hover, .chat__app.is-done { box-shadow: inset 0 0 0 2px var(--main); }
 .chat__copied { display: none; color: var(--text-second); }
 .chat__app.is-done .chat__copied { display: inline; }
+.chat__hint { margin-top: 10px; font-size: 14px; font-weight: 700; color: var(--text); }
+.chat__hint kbd { font: inherit; padding: 1px 7px; border-radius: 6px; background: #fff; box-shadow: inset 0 0 0 1.5px var(--main); white-space: nowrap; }
 .chat__note { margin-top: 8px; font-size: 13px; color: var(--text-second); }
 
 .section-title { margin: 56px 0 0; font-size: 32px; }

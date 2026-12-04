@@ -16,8 +16,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.ico">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="/products/products.css?v=a0d1ac75">
-  <script src="/products/products.js?v=c12cf6a8"></script>
+  <link rel="stylesheet" href="/products/products.css?v=d21ad5af">
+  <script src="/products/products.js?v=e6130eb1"></script>
 </head>
 <body>
   <header class="top">
@@ -70,13 +70,15 @@
             <!-- Each button copies the sentence too, so pasting still works if the app doesn't fill it in.
                  Claude Code: claude://code/new?q= opens it in the Claude desktop app with the sentence typed in (not sent).
                  Codex: codex://new?prompt= opens OpenAI's Codex desktop app the same way (ChatGPT's desktop app has no such link).
-                 Gemini CLI: no app link, so it copies a terminal command, gemini -i "<sentence>", which starts it with the sentence. -->
+                 Gemini: Google's Gemini desktop app (1.21.1) registers no app link, so a page can't open it.
+                 The button copies the sentence and shows the app's own shortcut (Alt + Space / Option + Space). -->
             <div class="chat__open">
               <button type="button" class="chat__app" data-open="claude-code" data-src="yugodo-prompt">Claude Code</button>
               <button type="button" class="chat__app" data-open="codex" data-src="yugodo-prompt">Codex</button>
-              <button type="button" class="chat__app" data-open="gemini-cli" data-src="yugodo-prompt">Gemini CLI<span class="chat__copied"><span class="en"> · copied</span><span class="zh"> · 已複製</span></span></button>
+              <button type="button" class="chat__app" data-open="gemini" data-src="yugodo-prompt">Gemini<span class="chat__copied"><span class="en"> · copied</span><span class="zh"> · 已複製</span></span></button>
             </div>
-            <p class="chat__note"><span class="en">Claude Code and Codex open their desktop apps. Gemini CLI copies a command to paste into your terminal.</span><span class="zh">Claude Code、Codex 會開啟桌面版 App；Gemini CLI 會複製一行指令，貼到終端機執行。</span></p>
+            <p class="chat__hint" id="gemini-hint" hidden><span class="en">Copied. Press <kbd data-key="open">Alt + Space</kbd> to open Gemini, then <kbd data-key="paste">Ctrl + V</kbd>.</span><span class="zh">已複製。按 <kbd data-key="open">Alt + 空白鍵</kbd> 打開 Gemini，再按 <kbd data-key="paste">Ctrl + V</kbd> 貼上。</span></p>
+            <p class="chat__note"><span class="en">Claude Code and Codex open their desktop apps. Gemini copies the sentence; open the Gemini app with its shortcut and paste.</span><span class="zh">Claude Code、Codex 會開啟桌面版 App；Gemini 會複製這句話，用快捷鍵打開 Gemini 電腦版再貼上。</span></p>
           </li>
           <li>
             <p class="flow__title flow__title--last"><span class="en">Installed</span><span class="zh">安裝完成</span></p>
